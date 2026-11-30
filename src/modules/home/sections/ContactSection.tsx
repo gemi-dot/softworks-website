@@ -1,45 +1,47 @@
 import { Container } from "@/components/ui/Container";
+import { DownloadCVLink } from "@/components/ui/DownloadCVLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { siteConfig } from "@/config/site";
+
+const opportunities = [
+  "AI-Assisted Software Development",
+  "AI Workflow Automation",
+  "Data Cleaning and Data Management",
+  "Business Process Automation",
+  "Junior Full-Stack Development",
+  "Software Testing and Implementation",
+  "Business Systems Development",
+];
 
 export function ContactSection() {
   return (
-    <section id="contact" className="py-16 sm:py-20">
+    <section id="contact" className="section-divider scroll-mt-20 py-12 sm:py-16">
       <Container>
-        <div className="grid gap-8 rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_20px_50px_rgba(15,23,42,0.08)] sm:p-10 lg:grid-cols-2 dark:border-slate-700 dark:bg-slate-900">
+        <div className="portfolio-card grid gap-8 md:grid-cols-[1.3fr_1fr] lg:gap-12">
           <div>
-            <SectionHeading
-              eyebrow="SoftWorks · Contact"
-              title="Contact"
-              description="Tell us what you are building and we will propose a practical starting plan."
-            />
-            <div className="mt-6 space-y-2 text-slate-600 dark:text-slate-300">
-              <p>hello@softworks.studio</p>
-              <p>+63 917 000 1234</p>
-              <p>30/F Tech District, Cebu City</p>
+            <SectionHeading title="Employment Inquiries" />
+            <p className="mt-4 font-semibold text-blue-800 dark:text-sky-200">{siteConfig.role}</p>
+            <p className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-200">Business Systems | Data Management | Workflow Automation</p>
+            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+              I&apos;m seeking remote software development roles where I can apply my programming background, business systems experience, and AI-assisted development skills.
+            </p>
+            <p className="mt-3 text-sm font-medium text-slate-700 dark:text-slate-200">Philippines · UTC+8</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href={`mailto:${siteConfig.email}`} className="button-primary">Email Me</a>
+              <DownloadCVLink className="button-secondary" />
+              <a href={siteConfig.github} className="button-secondary">GitHub Profile</a>
             </div>
           </div>
-          <form className="space-y-4" aria-label="Contact form">
-            <input
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none ring-0 placeholder:text-slate-400 focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-              type="text"
-              placeholder="Your Name"
-            />
-            <input
-              className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none ring-0 placeholder:text-slate-400 focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-              type="email"
-              placeholder="Work Email"
-            />
-            <textarea
-              className="h-32 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none ring-0 placeholder:text-slate-400 focus:border-sky-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-              placeholder="Project Goals"
-            />
-            <button
-              type="submit"
-              className="inline-flex rounded-xl bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-md shadow-orange-950/20 transition hover:-translate-y-0.5 hover:bg-orange-400"
-            >
-              Contact Sales
-            </button>
-          </form>
+          <div>
+            <h3 className="text-lg font-semibold">Roles and Areas of Interest</h3>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 marker:text-blue-600 dark:text-slate-300 dark:marker:text-sky-400">
+              {opportunities.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href="#featured-projects" className="button-secondary">View Project Portfolio</a>
+              <a href="#workflow" className="button-secondary">View AI-Assisted Development Workflow</a>
+            </div>
+          </div>
         </div>
       </Container>
     </section>

@@ -1,61 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 
 import { Footer, NavigationBar } from "@/components/layout";
+import { siteConfig } from "@/config/site";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const title = `${siteConfig.owner} | ${siteConfig.name}`;
+const description = `${siteConfig.owner}, AI-assisted application developer for business systems and workflows. Explore projects, skills, and contact information.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://softworks.studio"),
-  title: {
-    default: "SoftWorks | Local Community Solutions",
-    template: "%s | SoftWorks",
-  },
-  description:
-    "SoftWorks helps local teams launch first-stage community services and modern business systems.",
-  openGraph: {
-    title: "SoftWorks",
-    description:
-      "Digital product strategy, engineering, and analytics systems for modern teams.",
-    url: "https://softworks.studio",
-    siteName: "SoftWorks",
-    locale: "en_PH",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "SoftWorks",
-    description:
-      "Digital product strategy, engineering, and analytics systems for modern teams.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(siteConfig.origin),
+  title: { default: title, template: "%s | SoftWorks" },
+  description,
+  openGraph: { title, description, siteName: siteConfig.name, locale: "en_PH", type: "website" },
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <body className="site-background min-h-full flex flex-col">
+    <html lang="en" className={`${geist.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="site-background flex min-h-full flex-col">
         <NavigationBar />
         {children}
         <Footer />

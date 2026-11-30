@@ -1,62 +1,24 @@
-This is a production-structured [Next.js](https://nextjs.org) marketing site for SoftWorks.
+# SoftWorks
 
-## Getting Started
+Gemi G. Irong’s developer portfolio for business systems and workflow applications. The homepage includes a project catalog, demonstrations, development workflow, skills, and hiring contact. The secondary overview is at `/ecosystem`.
 
-Run the development server:
+## Local preview
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001) if another Next app is already running, otherwise [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000. Next.js prints the active port if it uses a different one.
 
-## Implemented Modules
+## Verification
 
-1. Project Structure
-2. Navigation Bar
-3. Hero Section
-4. Trusted By
-5. Services
-6. Solutions
-7. Why SoftWorks
-8. Statistics
-9. Featured Projects
-10. Book Demo
-11. Testimonials
-12. Blog
-13. Contact
-14. Footer
-15. Dark Mode
-16. Animations
-17. Mobile Optimization
-18. SEO (`metadata`, `robots`, `sitemap`)
-19. Django API Integration (`NEXT_PUBLIC_DJANGO_API_URL`)
-20. Production Deployment Guide (`DEPLOYMENT.md`)
-
-## Brand Color Direction
-
-- 70% neutral: white, navy, soft gray surfaces and typography
-- 20% blue/cyan: brand identity, navigation highlights, section emphasis
-- 10% green/orange accents:
-	- green for ready/success states (for example demo-ready system labels)
-	- orange only for primary actions such as Book Demo and Contact Sales
-
-## Django API Setup
-
-Create `.env.local`:
-
-```bash
-NEXT_PUBLIC_DJANGO_API_URL=http://localhost:8000/api
+```sh
+npm run lint
+npm run build
+npm run start
 ```
 
-The homepage displays API health status from `GET /health/`.
+Project content and public links live in `src/config/home-data.ts`. Check public links before updating availability labels. The Barangay Information Management System runs locally. Use synthetic resident and household records for public demo assets.
 
-## Deployment
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for production steps.
+The portfolio requires no backend or environment variables. See [DEPLOYMENT.md](DEPLOYMENT.md) for production configuration and optional Django integration.

@@ -1,60 +1,66 @@
-import Link from "next/link";
-
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const timeline = [
+const skillGroups = [
   {
-    era: "Legacy Foundation",
-    stack: "COBOL",
-    description:
-      "Experience supporting long-running legacy systems that power critical operations.",
+    title: "AI-Assisted Development",
+    tools: "ChatGPT, Codex, prompt engineering, AI-assisted debugging, workflow planning",
+    experience: "I use these tools to plan changes, scope implementation, and troubleshoot. I’m continuing to develop my approach to repeatable AI workflow automation with review checkpoints.",
+    links: [{ href: "#workflow", label: "Development Workflow" }],
   },
   {
-    era: "Transition Layer",
-    stack: "Business Systems Architecture",
-    description:
-      "Structured migration plans that protect current workflows while introducing modern tooling.",
+    title: "Web Application Development",
+    tools: "Python, Django, Django REST Framework, Next.js, HTML and CSS, Bootstrap",
+    experience: "My projects include Django applications and APIs, Next.js web interfaces, and Bootstrap templates for operational screens.",
+    links: [{ href: "#bims", label: "BIMS" }, { href: "#water-refilling", label: "Water Refilling Station" }],
   },
   {
-    era: "Modern Delivery",
-    stack: "Python · Next.js · C++",
-    description:
-      "Modern engineering for fast interfaces, reliable backends, and performance-focused services.",
+    title: "Database and Data Management",
+    tools: "SQL, SQLite, Microsoft Access, Microsoft Excel, data cleaning and validation",
+    experience: "I use SQL and SQLite for project data, and Excel to prepare and validate imports. Microsoft Access is part of my earlier business systems experience.",
+    links: [{ href: "#bims", label: "BIMS" }],
+  },
+  {
+    title: "Business Process Automation",
+    tools: "Requirements analysis, inventory and transaction systems, registration systems, reporting, data import workflows",
+    experience: "I translate operating requirements into application workflows, including stock movements and sales, tournament registration, and reviewable data imports.",
+    links: [{ href: "#water-refilling", label: "Water Refilling Station" }, { href: "#srb-tournament", label: "SRB Tournament" }],
+  },
+  {
+    title: "Development and Deployment",
+    tools: "VS Code, Git and GitHub, Vercel, Render, Docker",
+    experience: "I use VS Code and Git for local development and review, GitHub for source control, and Vercel and Render for hosted demos. My Docker experience covers basic container-based development setups.",
+    links: [{ href: "#book-demo", label: "Project Demonstrations" }],
+  },
+  {
+    title: "Traditional Programming Background",
+    tools: "COBOL, business systems development, telecommunications experience",
+    experience: "My earlier work with COBOL, business systems, and telecommunications setup shapes how I approach operational records and business rules today.",
+    links: [{ href: "#about", label: "About Me" }],
   },
 ];
 
 export function TechnologyExperienceSection() {
   return (
-    <section id="technology-experience" className="bg-[#07152f] py-16 text-white sm:py-20">
+    <section id="skills" className="section-divider scroll-mt-20 py-12 sm:py-16">
       <Container>
-        <SectionHeading
-          eyebrow="SoftWorks · Technology"
-          title="From COBOL legacy systems to modern product stacks"
-          description="Your team gets support across the full timeline: maintain what works, modernize what is needed, and launch confidently."
-          className="[&>h2]:text-white [&>p]:text-blue-100 [&_.brand-eyebrow]:bg-cyan-500/15 [&_.brand-eyebrow]:text-cyan-200"
-        />
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          {timeline.map((item) => (
-            <article
-              key={item.era}
-              className="relative rounded-2xl border border-blue-500/25 bg-white/5 p-6 shadow-[0_20px_45px_rgba(2,6,23,0.28)] backdrop-blur"
-            >
-              <span className="inline-flex rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-blue-100">
-                {item.era}
-              </span>
-              <h3 className="mt-4 text-xl font-bold text-white">{item.stack}</h3>
-              <p className="mt-3 text-blue-100">{item.description}</p>
-            </article>
+        <SectionHeading title="Technical Skills" />
+        <h3 className="mt-5 text-xl font-semibold">Development Toolkit</h3>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {skillGroups.map(({ title, tools, experience, links }) => (
+            <div key={title} className="portfolio-card">
+              <h4 className="font-semibold">{title}</h4>
+              <p className="mt-2 text-sm font-medium text-blue-800 dark:text-sky-200">{tools}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{experience}</p>
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-blue-800 dark:text-sky-200">
+                {links.map(({ href, label }) => (
+                  <li key={href}>
+                    <a href={href} className="inline-flex min-h-8 items-center rounded-sm underline underline-offset-4">{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </div>
-        <div className="mt-7">
-          <Link
-            href="#book-demo"
-            className="inline-flex rounded-full bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-500 dark:bg-orange-500 dark:hover:bg-orange-400"
-          >
-            Book a Demo with This Stack
-          </Link>
         </div>
       </Container>
     </section>

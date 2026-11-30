@@ -38,3 +38,5 @@ docker-compose.override.yml
 
 # Misc
 *.pem
+# Private portfolio source assets
+/.private-project-assets/

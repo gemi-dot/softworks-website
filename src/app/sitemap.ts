@@ -1,26 +1,9 @@
 import type { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://softworks.studio";
+import { siteConfig } from "@/config/site";
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/solutions`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ["/", "/ecosystem"].map((path) => ({
+    url: new URL(path, siteConfig.origin).href,
+  }));
 }
