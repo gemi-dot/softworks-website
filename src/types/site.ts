@@ -30,6 +30,9 @@ type ProjectDetails = {
   classification: ProjectClassification;
   description: string;
   statusLabel?: string;
+  verificationSummary?: string;
+  galleryAction?: boolean;
+  caseStudyHref?: string;
   screenshot?: ProjectImage;
   repositoryUrl?: string;
   // Set only after the public YouTube video has been approved.

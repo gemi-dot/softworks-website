@@ -40,6 +40,16 @@ function pickleballImage(
   return { src: `/projects/pickleball/${file}.png`, ...size, alt, caption };
 }
 
+function hotelImage(file: string, caption: string, alt: string): ProjectImage {
+  return { src: `/projects/hotel-management/${file}.png`, width: 1440, height: 900, alt, caption };
+}
+
+const hotelDashboard = hotelImage(
+  "01-hotel-dashboard",
+  "Hotel dashboard",
+  "SoftWorks Demo Hotel dashboard showing six rooms, two occupied rooms, and revenue and balances in Philippine pesos.",
+);
+
 export const projects: Project[] = [
   {
     id: "bims",
@@ -251,6 +261,44 @@ export const projects: Project[] = [
         "A dedicated Ecosystem page, in-page navigation, and a header theme control.",
       ],
       aiContribution: "The available project history does not establish a specific AI-assisted contribution to the original business website.",
+    },
+  },
+  {
+    id: "hotel-management",
+    name: "Hotel Management System",
+    category: "business-management",
+    categoryDetail: "Hospitality and Front Desk Operations",
+    classification: "functional",
+    statusLabel: "Working Locally",
+    description: "SoftWorks Demo Hotel connects room inventory, guest records, reservations, itemized billing, payments, and management reporting.",
+    verificationSummary: "41 verification checks passed across 18 automated tests and 23 workflow checks.",
+    demo: {
+      kind: "contact",
+      label: "Request Demonstration",
+      description: "Request a guided walkthrough of the local application with fictional hotel records.",
+    },
+    galleryAction: true,
+    caseStudyHref: "/projects/hotel-management",
+    screenshot: hotelDashboard,
+    technologies: ["Python", "Django", "Django ORM", "SQLite", "Bootstrap", "HTML", "CSS", "JavaScript", "Excel and CSV Reporting"],
+    details: {
+      capabilities: [
+        "Room categories, nightly rates, and date-based availability",
+        "Guest registration, booking history, and reservation overlap checks",
+        "Check-in, checkout, and room release",
+        "Itemized meal and accommodation charges, partial payments, and outstanding balances",
+        "Occupancy and revenue reports with CSV and Excel booking exports",
+      ],
+      gallery: [
+        hotelDashboard,
+        hotelImage("02-room-management", "Room management", "Room inventory showing categories, capacity, nightly peso rates, and availability badges."),
+        hotelImage("03-room-availability", "Room availability", "Vacant Rooms search with a selected date range and four available room cards."),
+        hotelImage("04-guest-management", "Guest directory", "Guest directory showing four fictional guests with bookings, example email addresses, and record management actions."),
+        hotelImage("05-reservation-management", "Reservation management", "Booking table showing reservation dates, check-in and payment statuses, and CSV and Excel controls."),
+        hotelImage("06-billing-and-payments", "Billing and payments", "Booking detail showing payment history, a meal line item, and peso amounts for charges and the remaining balance."),
+        hotelImage("07-occupancy-report", "Occupancy report", "Date-filtered occupancy table showing room categories, rates, and occupied or vacant statuses."),
+        hotelImage("08-revenue-report", "Revenue report", "Revenue report showing total and average payments and three fictional transactions in pesos."),
+      ],
     },
   },
 ];
