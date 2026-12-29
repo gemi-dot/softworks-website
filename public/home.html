@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoftWorks | Billing and records systems for schools and small businesses</title>
+<meta name="description" content="School billing, statements of account, enrollment and QR attendance for small private schools in the Philippines. Built and supported by Gemi G. Irong.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1230);--ink:light-dark(#111a3a,#eef1ff);--soft:light-dark(#4a5375,#b6bfe2);--blue:light-dark(#1b45d3,#1a379f);--line:light-dark(#d5daea,#2b386b);--sky:light-dark(#dfe7ff,#16224f);--link:light-dark(#1b45d3,#a9bcff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.06;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.4vw,58px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px;line-height:1.25}
+a{color:var(--link)}a:focus-visible{outline:3px solid #ff9aa0;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none}
+.white{background:#fff;color:#1b45d3}.ghost{color:#fff;border:2px solid #ffffff80}
+.top{background:var(--blue);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:14px max(5vw,16px)}
+nav b{font-size:20px;font-weight:800;margin-right:auto}nav a{color:#fff;text-decoration:none;padding:10px 0;font-weight:600;font-size:16px}
+.hero{padding-top:clamp(24px,3vw,44px);padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.say{padding-bottom:clamp(36px,6vw,84px);align-self:center}.say p{font-size:19px;margin:20px 0 28px;max-width:33em;color:#e6ebff}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.paper{align-self:end;background:#fff;color:#111a3a;padding:clamp(20px,2.6vw,32px);border-radius:6px 6px 0 0;box-shadow:16px 0 0 #0f2f9c}
+.paper h3{font-size:22px}.paper small{color:#4a5375;font-size:14px;display:block}
+.head{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #111a3a;padding-bottom:14px}
+.head svg{width:76px;flex:none}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #d5daea;font-size:16px}
+.due{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:14px 0 6px;font-weight:800;color:#c4202c}.due b{font-size:clamp(32px,4vw,44px);line-height:1.1}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px);margin-top:28px}
+.feat div{border-top:2px solid var(--ink);padding:18px 0 28px}.feat p,.sys p{color:var(--soft);margin-top:6px}
+.pilot{background:var(--sky)}.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps li{border-top:8px solid var(--link);padding-top:16px}.steps strong{display:block;font-size:21px;line-height:1.25;margin-bottom:6px}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
+.pic{height:190px;border-radius:8px;padding:18px;color:#fff;display:grid;align-content:center;gap:8px;font-size:15px;font-weight:600;margin-bottom:16px}
+.w{background:#087a94}.h{background:#7a2c4f}.c{background:#2a5d3b}
+.bar{display:flex;justify-content:space-between;background:#ffffff26;padding:8px 12px;border-radius:5px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rooms span{background:#ffffff2b;border-radius:5px;padding:14px 4px;text-align:center}.rooms .on{background:#fff;color:#7a2c4f}
+.court{height:100%}.sys a{display:inline-block;padding:10px 0;font-weight:600}.note{color:var(--soft);margin-top:12px}
+.about{border-top:1px solid var(--line)}.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 60px}.about p+p{margin-top:16px}
+.end{background:var(--blue);color:#fff}.end p{font-size:19px;margin:16px 0 24px;max-width:36em}.end .mail{font-size:clamp(20px,4vw,30px);font-weight:800;color:#fff;overflow-wrap:anywhere}.end small{display:block;margin-top:40px;font-size:15px;color:#e6ebff}
+@media(max-width:760px){.list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.hero .in,.about .in{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:0}.paper{margin-right:12px;box-shadow:12px 0 0 #0f2f9c}}
+@media(max-width:620px){.steps,.feat{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+<nav aria-label="Main"><b>SoftWorks</b><a href="#school">For schools</a><a href="#others">Other systems</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="band hero"><div class="in">
+<div class="say"><h1>Know who has paid before exam week</h1>
+<p>Billing, statements of account, enrollment and QR attendance for small private schools. Set up with your staff, in person.</p>
+<div class="acts"><a class="btn white" href="#contact">Ask for a free pilot</a><a class="btn ghost" href="#school">See what it does</a></div></div>
+<div class="paper" role="img" aria-label="Sample statement of account showing a remaining balance of 7,800 pesos">
+<div class="head"><div><h3>Statement of account</h3><small>Ana Reyes, Grade 4</small><small>Sample student and amounts</small></div>
+<svg id="code" viewBox="0 0 11 11" aria-hidden="true"></svg></div>
+<div class="row"><span>Tuition</span><span>₱12,000</span></div>
+<div class="row"><span>Miscellaneous</span><span>₱3,500</span></div>
+<div class="row"><span>Books</span><span>₱2,800</span></div>
+<div class="row"><span>Payment, June</span><span>−₱6,000</span></div>
+<div class="row"><span>Payment, August</span><span>−₱4,500</span></div>
+<div class="due"><span>Balance due</span><b>₱7,800</b></div></div>
+</div></div></header>
+<main>
+<section class="band" id="school"><div class="in"><h2>One system for the school office</h2>
+<div class="feat">
+<div><h3>Billing</h3><p>Record fees and payments. See each student's remaining balance without checking several files.</p></div>
+<div><h3>Statement of account</h3><p>Prepare a clear statement that parents can read and keep.</p></div>
+<div><h3>QR attendance</h3><p>Scan a student's code to record attendance.</p></div>
+<div><h3>Enrollment</h3><p>Keep new and returning student records together for the next school year.</p></div>
+</div></div></section>
+<section class="band pilot"><div class="in"><h2>Try it free for 30 days</h2>
+<ol class="steps">
+<li><strong>Pick one or two grade levels</strong>I enter the students and fees with you.</li>
+<li><strong>Use it beside your records</strong>I train your staff. Keep Excel or your notebook during the pilot.</li>
+<li><strong>Decide after 30 days</strong>Continue only if it helped. If not, you pay nothing.</li>
+</ol></div></section>
+<section class="band" id="others"><div class="in"><h2>Other systems I have built</h2><p class="note">These are demo projects with sample data. Each can be adapted to your business.</p>
+<div class="list">
+<article class="sys"><div class="pic w" aria-hidden="true"><div class="bar"><span>Containers out</span><span>14</span></div><div class="bar"><span>Unpaid balance</span><span>₱1,260</span></div><div class="bar"><span>Sales today</span><span>₱2,450</span></div></div>
+<h3>Water refilling station</h3><p>Track sales, stock, borrowed containers and customer balances.</p><a href="/developer#water-refilling-details">See the water station project</a></article>
+<article class="sys"><div class="pic h" aria-hidden="true"><div class="rooms"><span class="on">101</span><span>102</span><span>103</span><span>201</span><span class="on">202</span><span>203</span></div><span>2 of 6 rooms occupied</span></div>
+<h3>Hotel and pension house</h3><p>Manage rooms, guests, reservations, itemized bills and payments.</p><a href="/projects/hotel-management">Read the hotel case study</a></article>
+<article class="sys"><div class="pic c" aria-hidden="true"><svg class="court" viewBox="0 0 220 110" width="100%" fill="none" stroke="#fff" stroke-width="3"><path d="M10 8h200v94H10zM80 8v94M140 8v94M10 55h70M140 55h70"/><path d="M110 2v106" stroke-dasharray="5 4"/></svg></div>
+<h3>Court booking</h3><p>Handle reservations, members and schedules for staff and players.</p><a href="/developer#pickleball-walkthrough">See the court booking project</a></article>
+</div></div></section>
+<section class="band about" id="about"><div class="in"><h2>You deal directly with the developer</h2><div>
+<p>I'm Gemi G. Irong. Today I build web systems for schools and small businesses with Python, Django and Next.js.</p>
+<p>I use AI tools to work faster, then review and test the changes myself. My earlier work on payroll for accounting offices taught me to take care with every record and every peso.</p>
+<p><a href="/developer">See my full developer profile</a></p></div></div></section>
+</main>
+<footer class="band end" id="contact"><div class="in"><h2>Tell me what takes your staff the most time</h2>
+<p>Send your school or business name, your location, and how you keep records now. I can show you a demo using sample data.</p>
+<a class="mail" href="mailto:gemirong@gmail.com?subject=Demo%20request">gemirong@gmail.com</a>
+<small>SoftWorks, Philippines</small></div></footer>
+<script>
+{
+const m=["11101010111","10100110101","11101000111","00010110010","10110101101","01001011010","11010110011","00011001101","11100101010","10101011011","11100110101"];
+document.getElementById('code').innerHTML=m.map((r,y)=>[...r].map((v,x)=>v==='1'?`<path d="M${x} ${y}h1.02v1.02h-1.02z" fill="#111a3a"/>`:'').join('')).join('');
+}
+</script>
+</body>
+</html>
