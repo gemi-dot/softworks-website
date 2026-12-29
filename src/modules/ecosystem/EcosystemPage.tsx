@@ -18,15 +18,15 @@ export function EcosystemPage() {
               <h2 className="mt-2 text-xl font-semibold">{project.name}</h2>
               <p className="mt-3 flex-1 leading-relaxed text-slate-600 dark:text-slate-300">{project.description}</p>
               {project.demo ? (
-                <a href={`/#demo-${project.id}`} aria-label={`Demonstration details for ${project.name}`} className="button-secondary mt-5 self-start">Demonstration details</a>
+                <a href={`/developer#demo-${project.id}`} aria-label={`Demonstration details for ${project.name}`} className="button-secondary mt-5 self-start">Demonstration details</a>
               ) : (
-                <a href={`/#${project.id}`} className="button-secondary mt-5 self-start">View Project</a>
+                <a href={`/developer#${project.id}`} className="button-secondary mt-5 self-start">View Project</a>
               )}
             </li>
           ))}
         </ul>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Preserve the destination fragment across routes. */}
-        <a href="/#featured-projects" className="button-primary mt-8">Back to Portfolio</a>
+        <a href="/developer#featured-projects" className="button-primary mt-8">Back to Portfolio</a>
       </Container>
     </main>
   );

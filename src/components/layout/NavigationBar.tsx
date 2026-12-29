@@ -24,7 +24,7 @@ export function NavigationBar() {
       return (
         <NavigationLink
           key={href}
-          href={isSectionLink && pathname !== "/" ? `/${href}` : href}
+          href={isSectionLink && pathname !== "/developer" ? `/developer${href}` : href}
           aria-current={isCurrentPage ? "page" : undefined}
           className={cn(
             "flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-blue-50 hover:text-blue-800 dark:hover:bg-slate-800 dark:hover:text-sky-200",

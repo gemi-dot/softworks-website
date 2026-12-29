@@ -14,7 +14,7 @@ export default function HotelManagementCaseStudy() {
     <main id="main-content" tabIndex={-1} className="py-12 sm:py-16">
       <Container>
         <article className="portfolio-card mx-auto max-w-3xl leading-relaxed text-slate-700 dark:text-slate-200">
-          <a href="/#hotel-management" className="button-secondary text-sm">Back to Project Portfolio</a>
+          <a href="/developer#hotel-management" className="button-secondary text-sm">Back to Project Portfolio</a>
           <h1 className="mt-5 text-3xl font-semibold text-slate-900 sm:text-4xl dark:text-slate-100">
             Hotel Management System
           </h1>
@@ -23,8 +23,8 @@ export default function HotelManagementCaseStudy() {
           </p>
           <p className="mt-2 text-sm font-semibold">41 verification checks passed</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href="/#hotel-management-walkthrough" className="button-secondary">View Screenshots</a>
-            <a href="/#contact" className="button-primary">Request Demonstration</a>
+            <a href="/developer#hotel-management-walkthrough" className="button-secondary">View Screenshots</a>
+            <a href="/developer#contact" className="button-primary">Request Demonstration</a>
           </div>
           <h2 className="mt-8 text-xl font-semibold">Project overview</h2>
           <p className="mt-3">The Hotel Management System brings hotel front-desk operations into one application. Staff can maintain rooms and guest records, manage reservations and arrivals, record accommodation and meal charges, track payments, and review occupancy and revenue reports.</p>

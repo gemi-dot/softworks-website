@@ -11,9 +11,9 @@ export function Footer() {
         </div>
         <nav className="flex flex-wrap gap-5 text-sm font-semibold text-blue-700 dark:text-sky-300" aria-label="Footer">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Preserve the destination fragment across routes. */}
-          <a href="/#featured-projects" className="hover:underline">Projects</a>
+          <a href="/developer#featured-projects" className="hover:underline">Projects</a>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Preserve the destination fragment across routes. */}
-          <a href="/#contact" className="hover:underline">Contact</a>
+          <a href="/developer#contact" className="hover:underline">Contact</a>
           <a href={siteConfig.github} className="hover:underline">GitHub</a>
         </nav>
       </Container>
