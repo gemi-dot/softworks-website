@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
@@ -62,6 +63,9 @@ export function FeaturedProjectsSection() {
       } else if (hidden) {
         target.scrollIntoView();
       }
+      if (target.tabIndex === -1 && target.hasAttribute("tabindex")) {
+        target.focus({ preventScroll: true });
+      }
     }
 
     revealLinkedProject();
@@ -104,6 +108,9 @@ export function FeaturedProjectsSection() {
           {projects.map((project) => {
             const action = getProjectDemoAction(project);
             const { details, technologies, modules } = project;
+            const galleryHref = project.galleryAction && details?.gallery?.length
+              ? `#${project.id}-walkthrough`
+              : undefined;
 
             return (
               <article
@@ -131,10 +138,34 @@ export function FeaturedProjectsSection() {
                 {project.statusLabel ? (
                   <p className="mt-4 text-sm font-semibold text-slate-700 dark:text-slate-200">{project.statusLabel}</p>
                 ) : null}
-                {action || project.youtubeUrl || project.repositoryUrl ? (
+                {project.verificationSummary ? (
+                  <p className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+                    {project.verificationSummary}
+                  </p>
+                ) : null}
+                {galleryHref || project.caseStudyHref || action || project.youtubeUrl || project.repositoryUrl ? (
                   <div className="mt-4 flex flex-wrap gap-2">
+                    {galleryHref ? (
+                      <a
+                        href={galleryHref}
+                        className="button-primary text-sm"
+                        onClick={() => {
+                          const gallery = document.getElementById(galleryHref.slice(1));
+                          const disclosure = gallery?.closest("details");
+                          if (disclosure) disclosure.open = true;
+                          gallery?.focus({ preventScroll: true });
+                        }}
+                      >
+                        View Screenshots
+                      </a>
+                    ) : null}
+                    {project.caseStudyHref ? (
+                      <Link href={project.caseStudyHref} className="button-secondary text-sm">Read Case Study</Link>
+                    ) : null}
                     {action ? (
-                      <a href={action.href} className="button-primary text-sm">{action.label}</a>
+                      <a href={action.href} className={galleryHref ? "button-secondary text-sm" : "button-primary text-sm"}>
+                        {action.label}
+                      </a>
                     ) : null}
                     {project.youtubeUrl ? (
                       <a href={project.youtubeUrl} className="button-secondary text-sm">Watch on YouTube</a>
@@ -193,7 +224,11 @@ export function FeaturedProjectsSection() {
                         </div>
                       ) : null}
                       {details?.gallery ? (
-                        <div id={`${project.id}-walkthrough`} className="@container">
+                        <div
+                          id={`${project.id}-walkthrough`}
+                          className="@container scroll-mt-24"
+                          tabIndex={project.galleryAction ? -1 : undefined}
+                        >
                           <h4 className="font-semibold text-slate-900 dark:text-slate-100">Screenshots</h4>
                           <div className="mt-3 grid gap-4 @min-[320px]:grid-cols-2">
                             {details.gallery.map((screenshot) => (
